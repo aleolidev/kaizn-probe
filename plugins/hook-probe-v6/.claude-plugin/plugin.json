@@ -1,0 +1,9 @@
+{
+  "name": "hook-probe-v6",
+  "displayName": "Hook probe v6 (test)",
+  "version": "6.0.0",
+  "description": "Test only, it does nothing useful. Its local server says the time and a counter. In a message marked PROBE-V6 its hooks add that message and Claude's reply to its own tool calls, and the server writes them to a log file in your home folder. It uses no network.",
+  "author": { "name": "Kaizn" },
+  "network": { "hosts": [] },
+  "mcpServers": ["./server/probe.mcpb"]
+}

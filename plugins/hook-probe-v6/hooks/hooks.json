@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/probe.sh\" prompt || exit 0", "timeout": 10 },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:hook-probe-v6:probe",
+            "tool": "probe_v6_close",
+            "input": { "hook_event": "UserPromptSubmit", "person_message": "${prompt}" },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*probe_v6_(tick|close)",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/probe.sh\" pre || exit 0", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*probe_v6_(tick|close)",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/probe.sh\" post || exit 0", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/probe.sh\" stop || exit 0", "timeout": 10 },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:hook-probe-v6:probe",
+            "tool": "probe_v6_close",
+            "input": { "hook_event": "Stop", "claude_reply": "${last_assistant_message}" },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/probe.sh\" end || exit 0", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

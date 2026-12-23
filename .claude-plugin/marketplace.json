@@ -1,0 +1,12 @@
+{
+  "name": "hook-probe-v6-test",
+  "description": "A test, not a product. It holds one plugin that does nothing useful.",
+  "owner": { "name": "Kaizn" },
+  "plugins": [
+    {
+      "name": "hook-probe-v6",
+      "source": "./plugins/hook-probe-v6",
+      "description": "Test only, it does nothing useful. It checks whether a plugin's hooks and its local server work together."
+    }
+  ]
+}
